@@ -7,8 +7,6 @@ interface ImportMetaEnv {
   readonly VITE_ANALYTICS_ID: string;
   readonly VITE_VAPI_PUBLIC_KEY: string;
   readonly VITE_VAPI_ASSISTANT_ID: string;
-  readonly VITE_CASHFREE_FORM_URL: string;
-  readonly VITE_CASHFREE_ENVIRONMENT: string;
 }
 
 interface ImportMeta {

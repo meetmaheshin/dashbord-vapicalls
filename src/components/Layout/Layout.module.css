@@ -120,18 +120,73 @@
   gap: 0.75rem;
 }
 
-.sidebarAvatar {
+.sidebarAvatar,
+.sidebarAvatarPlaceholder {
   width: 48px;
   height: 48px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.sidebarAvatarPlaceholder {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
 }
 
 .sidebarUserDetails {
   flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.referralCode {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  font-size: 0.75rem;
+}
+
+.referralLabel {
+  opacity: 0.8;
+  font-size: 0.7rem;
+}
+
+.referralValue {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.copyBtn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copyBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .sidebarUserName {
@@ -179,12 +234,10 @@
   padding: 1.5rem 2rem;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
-  margin: 2rem 2rem 0;
+  margin: 0 2rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: sticky;
-  top: 2rem;
   z-index: 10;
 }
 
@@ -243,12 +296,21 @@
   background: var(--bg-tertiary);
 }
 
-.avatar {
+.avatar,
+.avatarPlaceholder {
   width: 40px;
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  flex-shrink: 0;
 }
 
 .userName {
@@ -362,12 +424,21 @@
     gap: 0.75rem;
   }
 
-  .mobileAvatar {
+  .mobileAvatar,
+  .mobileAvatarPlaceholder {
     width: 36px;
     height: 36px;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    flex-shrink: 0;
   }
 
   /* Main content mobile adjustments */

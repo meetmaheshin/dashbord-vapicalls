@@ -1,7 +1,17 @@
-import { ReactNode, useState, useEffect } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { Wallet, Receipt, User, Menu, X, Heart, Bell, Settings } from 'lucide-react';
-import styles from './Layout.module.css';
+import { ReactNode, useState, useEffect } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import {
+  Wallet,
+  Receipt,
+  User,
+  X,
+  Heart,
+  Bell,
+  Copy,
+  Check,
+} from "lucide-react";
+import styles from "./Layout.module.css";
+import { useUser } from "../../contexts/UserContext";
 
 interface LayoutProps {
   children: ReactNode;
@@ -10,46 +20,65 @@ interface LayoutProps {
 const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [copied, setCopied] = useState(false);
   const location = useLocation();
+  const { userData } = useUser();
 
   // Check if device is mobile
   useEffect(() => {
     const checkIfMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkIfMobile();
-    window.addEventListener('resize', checkIfMobile);
-    
-    return () => window.removeEventListener('resize', checkIfMobile);
+    window.addEventListener("resize", checkIfMobile);
+
+    return () => window.removeEventListener("resize", checkIfMobile);
   }, []);
 
   const navItems = [
-    { path: '/dashboard', icon: Wallet, label: 'Wallet', shortLabel: 'Wallet' },
-    { path: '/transactions', icon: Receipt, label: 'Transactions', shortLabel: 'History' },
-    { path: '/profile', icon: User, label: 'Profile', shortLabel: 'Profile' },
+    { path: "/dashboard", icon: Wallet, label: "Wallet", shortLabel: "Wallet" },
+    {
+      path: "/transactions",
+      icon: Receipt,
+      label: "Transactions",
+      shortLabel: "History",
+    },
+    { path: "/profile", icon: User, label: "Profile", shortLabel: "Profile" },
   ];
 
   const getPageTitle = () => {
-    const route = navItems.find(item => item.path === location.pathname);
-    return route ? route.label : 'AI Girlfriend Dashboard';
+    const route = navItems.find((item) => item.path === location.pathname);
+    return route ? route.label : "AI Girlfriend Dashboard";
   };
 
   const closeSidebar = () => setSidebarOpen(false);
 
+  const handleCopyReferral = () => {
+    if (userData?.referral_code) {
+      navigator.clipboard.writeText(userData.referral_code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   // Close sidebar when clicking outside (mobile)
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (isMobile && sidebarOpen && !(e.target as Element).closest(`.${styles.sidebar}`)) {
+      if (
+        isMobile &&
+        sidebarOpen &&
+        !(e.target as Element).closest(`.${styles.sidebar}`)
+      ) {
         setSidebarOpen(false);
       }
     };
 
     if (sidebarOpen) {
-      document.addEventListener('click', handleClickOutside);
+      document.addEventListener("click", handleClickOutside);
     }
 
-    return () => document.removeEventListener('click', handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
   }, [sidebarOpen, isMobile]);
 
   return (
@@ -57,30 +86,17 @@ const Layout = ({ children }: LayoutProps) => {
       {/* Mobile Header */}
       {isMobile && (
         <header className={styles.mobileHeader}>
-          <button
-            className={styles.menuToggle}
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            aria-label="Toggle menu"
-          >
-            <Menu size={24} />
-          </button>
-          
           <div className={styles.mobileHeaderContent}>
             <div className={styles.mobileLogo}>
               <Heart size={24} fill="var(--primary)" />
               <span className={styles.mobileLogoText}>AI Girlfriend</span>
             </div>
           </div>
-          
+
           <div className={styles.mobileHeaderActions}>
-            <button className={styles.notificationBtn} aria-label="Notifications">
-              <Bell size={20} />
-            </button>
-            <img
-              src="https://i.pravatar.cc/150?img=47"
-              alt="User avatar"
-              className={styles.mobileAvatar}
-            />
+            <div className={styles.mobileAvatarPlaceholder}>
+              {userData?.name?.charAt(0).toUpperCase() || "U"}
+            </div>
           </div>
         </header>
       )}
@@ -91,7 +107,10 @@ const Layout = ({ children }: LayoutProps) => {
       )}
 
       {/* Desktop Sidebar / Mobile Slide-out Menu */}
-      <aside className={`${styles.sidebar} ${sidebarOpen || !isMobile ? styles.open : ''}`}>
+      <aside
+        className={`${styles.sidebar} ${
+          sidebarOpen || !isMobile ? styles.open : ""
+        }`}>
         <div className={styles.sidebarContent}>
           <div className={styles.logo}>
             <Heart size={32} fill="white" />
@@ -100,13 +119,12 @@ const Layout = ({ children }: LayoutProps) => {
               <button
                 className={styles.closeSidebar}
                 onClick={closeSidebar}
-                aria-label="Close menu"
-              >
+                aria-label="Close menu">
                 <X size={24} />
               </button>
             )}
           </div>
-          
+
           <nav className={styles.nav}>
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -115,10 +133,9 @@ const Layout = ({ children }: LayoutProps) => {
                   key={item.path}
                   to={item.path}
                   className={({ isActive }) =>
-                    `${styles.navItem} ${isActive ? styles.active : ''}`
+                    `${styles.navItem} ${isActive ? styles.active : ""}`
                   }
-                  onClick={closeSidebar}
-                >
+                  onClick={closeSidebar}>
                   <Icon size={20} />
                   <span>{item.label}</span>
                 </NavLink>
@@ -129,18 +146,32 @@ const Layout = ({ children }: LayoutProps) => {
           {/* Desktop User Info */}
           {!isMobile && (
             <div className={styles.sidebarUserInfo}>
-              <img
-                src="https://i.pravatar.cc/150?img=47"
-                alt="User avatar"
-                className={styles.sidebarAvatar}
-              />
-              <div className={styles.sidebarUserDetails}>
-                <span className={styles.sidebarUserName}>John Doe</span>
-                <span className={styles.sidebarUserEmail}>john@example.com</span>
+              <div className={styles.sidebarAvatarPlaceholder}>
+                {userData?.name?.charAt(0).toUpperCase() || "U"}
               </div>
-              <button className={styles.settingsBtn} aria-label="Settings">
-                <Settings size={18} />
-              </button>
+              <div className={styles.sidebarUserDetails}>
+                <span className={styles.sidebarUserName}>
+                  {userData?.name || "User"}
+                </span>
+                <span className={styles.sidebarUserEmail}>
+                  {userData?.phone_number || "No phone"}
+                </span>
+                {userData?.referral_code && (
+                  <div className={styles.referralCode}>
+                    <span className={styles.referralLabel}>Referral:</span>
+                    <code className={styles.referralValue}>
+                      {userData.referral_code}
+                    </code>
+                    <button
+                      className={styles.copyBtn}
+                      onClick={handleCopyReferral}
+                      aria-label="Copy referral code"
+                      title="Copy referral code">
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -153,24 +184,24 @@ const Layout = ({ children }: LayoutProps) => {
           <header className={styles.header}>
             <h2 className={styles.headerTitle}>{getPageTitle()}</h2>
             <div className={styles.headerActions}>
-              <button className={styles.notificationBtn} aria-label="Notifications">
+              <button
+                className={styles.notificationBtn}
+                aria-label="Notifications">
                 <Bell size={20} />
               </button>
               <div className={styles.userInfo}>
-                <img
-                  src="https://i.pravatar.cc/150?img=47"
-                  alt="User avatar"
-                  className={styles.avatar}
-                />
-                <span className={styles.userName}>John Doe</span>
+                <div className={styles.avatarPlaceholder}>
+                  {userData?.name?.charAt(0).toUpperCase() || "U"}
+                </div>
+                <span className={styles.userName}>
+                  {userData?.name || "User"}
+                </span>
               </div>
             </div>
           </header>
         )}
-        
-        <div className={styles.content}>
-          {children}
-        </div>
+
+        <div className={styles.content}>{children}</div>
       </main>
 
       {/* Mobile Bottom Navigation */}
@@ -183,8 +214,9 @@ const Layout = ({ children }: LayoutProps) => {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className={`${styles.bottomNavItem} ${isActive ? styles.bottomNavActive : ''}`}
-              >
+                className={`${styles.bottomNavItem} ${
+                  isActive ? styles.bottomNavActive : ""
+                }`}>
                 <Icon size={24} />
                 <span className={styles.bottomNavLabel}>{item.shortLabel}</span>
               </NavLink>

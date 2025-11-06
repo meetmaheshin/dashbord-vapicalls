@@ -9,6 +9,32 @@ export interface User {
   twoFactorEnabled: boolean;
 }
 
+// User Info from API
+export interface UserInfoTransaction {
+  id: number;
+  amount: number;
+  payment_status: string;
+  cf_payment_status: string;
+  payment_update_date: string | boolean;
+  create_date: string;
+  trans_type: "credit" | "debit";
+}
+
+export interface UserInfoData {
+  id: number;
+  name: string;
+  phone_number: string;
+  referral_code: string;
+  wallet_balance: number;
+  transactions: UserInfoTransaction[];
+}
+
+export interface UserInfoResponse {
+  status: boolean;
+  message: string;
+  data: UserInfoData;
+}
+
 // ==================== WALLET TYPES ====================
 export interface WalletBalance {
   balance: number;

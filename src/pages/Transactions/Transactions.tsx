@@ -6,9 +6,11 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   FileText,
+  Loader2,
 } from 'lucide-react';
 import styles from './Transactions.module.css';
 import { Transaction, TransactionFilter } from '../../types';
+import { useUser } from '../../contexts/UserContext';
 
 const Transactions = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -17,23 +19,8 @@ const Transactions = () => {
     status: 'all',
   });
   const [currentPage, setCurrentPage] = useState(1);
+  const { transactions: allTransactions, isLoading } = useUser();
   const itemsPerPage = 10;
-
-  // Mock data - Replace with actual API call
-  const allTransactions: Transaction[] = Array.from({ length: 25 }, (_, i) => ({
-    id: `${i + 1}`,
-    date: new Date(2025, 10, Math.max(1, 30 - i)).toISOString(),
-    amount: Math.random() * 200 + 10,
-    type: i % 3 === 0 ? 'credit' : 'debit',
-    status: ['completed', 'pending', 'failed'][i % 3] as Transaction['status'],
-    description:
-      i % 3 === 0
-        ? 'Added funds via Credit Card'
-        : i % 3 === 1
-        ? 'Voice chat session'
-        : 'Monthly subscription',
-    reference: `TXN-${String(i + 1).padStart(6, '0')}`,
-  }));
 
   // Filter transactions
   const filteredTransactions = useMemo(() => {
@@ -181,12 +168,21 @@ const Transactions = () => {
           <h3 className={styles.tableTitle}>All Transactions</h3>
           <div className={styles.tableActions}>
             <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-              {filteredTransactions.length} transaction(s)
+              {isLoading ? (
+                <Loader2 size={16} className={styles.spinner} style={{ display: 'inline-block' }} />
+              ) : (
+                `${filteredTransactions.length} transaction(s)`
+              )}
             </span>
           </div>
         </div>
 
-        {paginatedTransactions.length > 0 ? (
+        {isLoading ? (
+          <div className={styles.empty}>
+            <Loader2 size={48} className={styles.spinner} />
+            <h4 className={styles.emptyTitle}>Loading transactions...</h4>
+          </div>
+        ) : paginatedTransactions.length > 0 ? (
           <>
             <table className={styles.table}>
               <thead>
