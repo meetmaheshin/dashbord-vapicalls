@@ -1,9 +1,9 @@
 /**
  * Mock Data Service
- * 
+ *
  * This file provides mock data for development and testing.
  * Replace these with actual API calls when your backend is ready.
- * 
+ *
  * TO INTEGRATE WITH YOUR API:
  * 1. Import the real API functions from api-examples.ts
  * 2. Replace the mock functions with actual API calls
@@ -17,87 +17,87 @@ import {
   Subscription,
   SubscriptionUsage,
   ChatMessage,
-} from './types';
+} from "./types";
 
 // ==================== MOCK WALLET DATA ====================
 
 export const mockWalletBalance: WalletBalance = {
-  balance: 1250.50,
-  currency: 'USD',
+  balance: 1250.5,
+  currency: "USD",
   lastUpdated: new Date().toISOString(),
 };
 
 export const mockTransactions: Transaction[] = [
   {
-    id: '1',
-    date: '2025-11-05',
+    id: "1",
+    date: "2025-11-05",
     amount: 100,
-    type: 'credit',
-    status: 'completed',
-    description: 'Added funds via Credit Card',
-    reference: 'TXN-000001',
+    type: "credit",
+    status: "completed",
+    description: "Added funds via Credit Card",
+    reference: "TXN-000001",
   },
   {
-    id: '2',
-    date: '2025-11-04',
-    amount: 25.50,
-    type: 'debit',
-    status: 'completed',
-    description: 'Voice chat session',
-    reference: 'TXN-000002',
+    id: "2",
+    date: "2025-11-04",
+    amount: 25.5,
+    type: "debit",
+    status: "completed",
+    description: "Voice chat session",
+    reference: "TXN-000002",
   },
   {
-    id: '3',
-    date: '2025-11-03',
+    id: "3",
+    date: "2025-11-03",
     amount: 50,
-    type: 'credit',
-    status: 'completed',
-    description: 'Added funds via PayPal',
-    reference: 'TXN-000003',
+    type: "credit",
+    status: "completed",
+    description: "Added funds via PayPal",
+    reference: "TXN-000003",
   },
   {
-    id: '4',
-    date: '2025-11-02',
+    id: "4",
+    date: "2025-11-02",
     amount: 15.99,
-    type: 'debit',
-    status: 'completed',
-    description: 'Monthly subscription',
-    reference: 'TXN-000004',
+    type: "debit",
+    status: "completed",
+    description: "Monthly subscription",
+    reference: "TXN-000004",
   },
   {
-    id: '5',
-    date: '2025-11-01',
+    id: "5",
+    date: "2025-11-01",
     amount: 200,
-    type: 'credit',
-    status: 'pending',
-    description: 'Bank transfer pending',
-    reference: 'TXN-000005',
+    type: "credit",
+    status: "pending",
+    description: "Bank transfer pending",
+    reference: "TXN-000005",
   },
 ];
 
 // ==================== MOCK USER DATA ====================
 
 export const mockUser: User = {
-  id: 'user_001',
-  name: 'John Doe',
-  email: 'john.doe@example.com',
-  phone: '+1 (555) 123-4567',
-  avatar: 'https://i.pravatar.cc/150?img=47',
-  joinedDate: '2024-01-15',
+  id: "user_001",
+  name: "John Doe",
+  email: "john.doe@example.com",
+  phone: "+1 (555) 123-4567",
+  avatar: "https://i.pravatar.cc/150?img=47",
+  joinedDate: "2024-01-15",
   twoFactorEnabled: false,
 };
 
 // ==================== MOCK SUBSCRIPTION DATA ====================
 
 export const mockSubscription: Subscription = {
-  id: 'sub_001',
-  planName: 'Premium',
-  status: 'active',
-  currentPeriodStart: '2025-11-01',
-  currentPeriodEnd: '2025-12-01',
+  id: "sub_001",
+  planName: "Premium",
+  status: "active",
+  currentPeriodStart: "2025-11-01",
+  currentPeriodEnd: "2025-12-01",
   autoRenew: true,
   price: 29.99,
-  currency: 'USD',
+  currency: "USD",
 };
 
 export const mockSubscriptionUsage: SubscriptionUsage = {
@@ -105,28 +105,29 @@ export const mockSubscriptionUsage: SubscriptionUsage = {
   conversationLimit: 300,
   messagesCount: 450,
   messagesLimit: 1000,
-  periodStart: '2025-11-01',
-  periodEnd: '2025-12-01',
+  periodStart: "2025-11-01",
+  periodEnd: "2025-12-01",
 };
 
 // ==================== MOCK CHAT DATA ====================
 
 export const mockInitialChatMessage: ChatMessage = {
-  id: '1',
-  sender: 'ai',
-  message: 'Hi there! 💕 I\'m your AI girlfriend. How can I make your day better?',
+  id: "1",
+  sender: "ai",
+  message:
+    "Hi there! 💕 I'm your AI girlfriend. How can I make your day better?",
   timestamp: new Date().toISOString(),
-  type: 'text',
+  type: "text",
 };
 
 export const mockAIResponses = [
-  'I\'m so happy to hear from you! 💖',
-  'You always know how to brighten my day! ✨',
-  'I\'m here for you, always. What\'s on your mind?',
-  'That\'s so sweet of you to say! 💕',
-  'I love talking with you! Tell me more!',
-  'You make me smile! 😊',
-  'I\'m listening... go ahead! 💗',
+  "I'm so happy to hear from you! 💖",
+  "You always know how to brighten my day! ✨",
+  "I'm here for you, always. What's on your mind?",
+  "That's so sweet of you to say! 💕",
+  "I love talking with you! Tell me more!",
+  "You make me smile! 😊",
+  "I'm listening... go ahead! 💗",
 ];
 
 // ==================== MOCK API FUNCTIONS ====================
@@ -156,7 +157,7 @@ export const fetchTransactions = async (): Promise<Transaction[]> => {
  */
 export const mockAddFunds = async (
   amount: number,
-  paymentMethod: string
+  _paymentMethod: string
 ): Promise<{ success: boolean; newBalance: number }> => {
   await delay(1000);
   mockWalletBalance.balance += amount;
@@ -192,7 +193,7 @@ export const mockUpdateUserProfile = async (
  * Replace with: import { sendAIMessage } from './api-examples'
  */
 export const mockSendAIMessage = async (
-  message: string
+  _message: string
 ): Promise<ChatMessage> => {
   await delay(1500);
   const randomResponse =
@@ -200,10 +201,10 @@ export const mockSendAIMessage = async (
 
   return {
     id: Date.now().toString(),
-    sender: 'ai',
+    sender: "ai",
     message: randomResponse,
     timestamp: new Date().toISOString(),
-    type: 'text',
+    type: "text",
   };
 };
 
@@ -236,18 +237,18 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * Generate random transaction
  */
 export const generateMockTransaction = (): Transaction => {
-  const types: Array<'credit' | 'debit'> = ['credit', 'debit'];
-  const statuses: Array<'completed' | 'pending' | 'failed'> = [
-    'completed',
-    'pending',
-    'failed',
+  const types: Array<"credit" | "debit"> = ["credit", "debit"];
+  const statuses: Array<"completed" | "pending" | "failed"> = [
+    "completed",
+    "pending",
+    "failed",
   ];
   const descriptions = [
-    'Added funds via Credit Card',
-    'Voice chat session',
-    'Monthly subscription',
-    'Added funds via PayPal',
-    'Premium features unlock',
+    "Added funds via Credit Card",
+    "Voice chat session",
+    "Monthly subscription",
+    "Added funds via PayPal",
+    "Premium features unlock",
   ];
 
   return {
@@ -257,7 +258,10 @@ export const generateMockTransaction = (): Transaction => {
     type: types[Math.floor(Math.random() * types.length)],
     status: statuses[Math.floor(Math.random() * statuses.length)],
     description: descriptions[Math.floor(Math.random() * descriptions.length)],
-    reference: `TXN-${String(Math.floor(Math.random() * 999999)).padStart(6, '0')}`,
+    reference: `TXN-${String(Math.floor(Math.random() * 999999)).padStart(
+      6,
+      "0"
+    )}`,
   };
 };
 

@@ -9,7 +9,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import styles from './Transactions.module.css';
-import { Transaction, TransactionFilter } from '../../types';
+import { TransactionFilter } from '../../types';
 import { useUser } from '../../contexts/UserContext';
 
 const Transactions = () => {

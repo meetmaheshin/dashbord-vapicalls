@@ -38,7 +38,7 @@ const VapiDebug = () => {
   }, []);
 
   // Only show debug in development
-  if (process.env.NODE_ENV !== 'development') {
+  if (import.meta.env.MODE !== 'development') {
     return null;
   }
 

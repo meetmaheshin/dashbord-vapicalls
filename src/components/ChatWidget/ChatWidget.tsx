@@ -15,8 +15,8 @@ const ChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    let checkInterval: NodeJS.Timeout;
-    let timeoutId: NodeJS.Timeout;
+    let checkInterval: ReturnType<typeof setInterval>;
+    let timeoutId: ReturnType<typeof setTimeout>;
 
     const initVapiWidget = () => {
       const existingWidget = document.querySelector('vapi-widget');
